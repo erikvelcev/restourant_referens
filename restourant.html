@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Velvet Taste — Ресторан</title>
+  <style>
+    :root {
+      --bg: #f7f1e8;
+      --card: rgba(255, 255, 255, 0.82);
+      --text: #1b1b1b;
+      --muted: #66605b;
+      --accent: #c98b2d;
+      --accent-dark: #a96f17;
+      --dark: #121212;
+      --line: rgba(0,0,0,0.08);
+      --shadow: 0 14px 34px rgba(0,0,0,0.10);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(201,139,45,0.12), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(0,0,0,0.05), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: rgba(18, 18, 18, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .topbar-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #f0c27b);
+      color: #111;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(201,139,45,.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-text strong {
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: rgba(255,255,255,0.72);
+    }
+
+    .nav {
+      display: none;
+      gap: 18px;
+      color: rgba(255,255,255,.9);
+      font-size: 14px;
+    }
+
+    .nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92svh;
+      color: #fff;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.30), rgba(0,0,0,0.70)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--bg), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 92px 0 80px;
+      display: flex;
+      align-items: end;
+      min-height: calc(92svh - 68px);
+    }
+
+    .hero-card {
+      width: min(100%, 620px);
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 7vw, 62px);
+      line-height: 0.98;
+      margin-bottom: 14px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.86);
+      font-size: 16px;
+      margin-bottom: 18px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .btn:active {
+      transform: scale(.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+      box-shadow: 0 10px 24px rgba(201,139,45,0.30);
+    }
+
+    .btn-primary:hover {
+      background: #d89d43;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: rgba(255,255,255,0.82);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 42px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1;
+      letter-spacing: -0.5px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 15px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      white-space: nowrap;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: #433;
+    }
+
+    .menu-grid,
+    .gallery-grid,
+    .review-grid,
+    .feature-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .menu-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .dish-image {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .dish-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dish-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(18,18,18,.72);
+      color: #fff;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    .dish-content {
+      padding: 16px;
+    }
+
+    .dish-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .dish-top h3 {
+      font-size: 18px;
+      line-height: 1.15;
+    }
+
+    .price {
+      color: var(--accent-dark);
+      font-weight: 800;
+      white-space: nowrap;
+      font-size: 18px;
+    }
+
+    .dish-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .dish-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      min-height: 42px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      font-weight: 700;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .mini-btn.primary {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature {
+      padding: 20px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .review-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .review {
+      padding: 20px;
+    }
+
+    .stars {
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      color: var(--accent-dark);
+    }
+
+    .review p {
+      color: #352f2c;
+      margin-bottom: 12px;
+    }
+
+    .review strong {
+      font-size: 15px;
+    }
+
+    .review small {
+      display: block;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px;
+    }
+
+    .booking-panel,
+    .form-panel,
+    .promo,
+    .delivery-panel {
+      padding: 22px;
+    }
+
+    .booking-panel h3,
+    .form-panel h3,
+    .promo h3,
+    .delivery-panel h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .booking-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .booking-item {
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .booking-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .booking-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.86);
+      border-radius: 16px;
+      padding: 14px 15px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(201,139,45,.6);
+      box-shadow: 0 0 0 4px rgba(201,139,45,.10);
+    }
+
+    .delivery-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 16px;
+    }
+
+    .delivery-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .delivery-point {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid var(--line);
+    }
+
+    .delivery-point strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .delivery-point span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .promo {
+      background: linear-gradient(135deg, #171717, #29221c);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .promo p {
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 16px;
+    }
+
+    .promo-tag {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(255,255,255,0.10);
+      margin-bottom: 12px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-strip {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .map-card {
+      padding: 14px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      border-radius: 22px;
+      display: block;
+    }
+
+    .map-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .map-actions .btn {
+      flex: 1 1 220px;
+    }
+
+    .contact-box {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .contact-box strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .contact-box span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 28px 0 8px;
+    }
+
+    .footer-card {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 1200;
+      background: rgba(18,18,18,0.92);
+      color: #fff;
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.28);
+    }
+
+    .bottom-link {
+      min-height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .bottom-link.primary {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+    }
+
+    @media (max-width: 1024px) {
+      .menu-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .review-grid,
+      .feature-grid,
+      .booking,
+      .delivery-wrap,
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .nav {
+        display: flex;
+      }
+
+      .bottom-bar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 96px;
+      }
+
+      .brand-text span {
+        display: none;
+      }
+
+      .hero {
+        min-height: 78svh;
+      }
+
+      .hero h1 {
+        font-size: clamp(28px, 9vw, 38px);
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .chips {
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .chip {
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+
+      .dish-top {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .dish-actions {
+        flex-direction: column;
+      }
+
+      .booking-panel,
+      .form-panel,
+      .promo,
+      .delivery-panel,
+      .feature,
+      .review,
+      .contact-box,
+      .map-card {
+        padding: 18px;
+      }
+
+      .map-frame {
+        height: 260px;
+        border-radius: 18px;
+      }
+
+      .map-actions {
+        flex-direction: column;
+      }
+
+      .bottom-bar {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        padding: 8px;
+        border-radius: 18px;
+      }
+
+      .bottom-link {
+        min-height: 48px;
+        font-size: 11px;
+      }
+
+      .bottom-link.primary {
+        font-size: 12px;
+      }
+
+      .container {
+        width: min(100% - 20px, 1100px);
+      }
+      .container {
+        width: min(100% - 20px, 1100px);
+      }
+
+      .topbar-inner {
+        min-height: 62px;
+      }
+
+      .hero-content {
+        padding: 76px 0 74px;
+        align-items: end;
+      }
+
+      .hero-card {
+        padding: 18px;
+        border-radius: 24px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .stat {
+        padding: 10px 8px;
+      }
+
+      .stat strong {
+        font-size: 16px;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: start;
+        margin-bottom: 14px;
+      }
+
+      .menu-grid,
+      .gallery-grid,
+      .review-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dish-image {
+        height: 200px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand">
+        <div class="brand-badge">V</div>
+        <div class="brand-text">
+          <strong>Velvet Taste</strong>
+          <span>restaurant & delivery</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#menu">Меню</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#booking">Бронь</a>
+        <a href="#gallery">Фото</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-card">
+        <div class="eyebrow">★ 4.9 • Быстрая доставка • Бронь онлайн</div>
+        <h1>Красивый ресторан, который удобно открывать с телефона</h1>
+        <p>Меню, доставка, бронь столика, отзывы и сочные фото — всё собрано в одном стильном мобильном экране без перегруза.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+          <a href="#booking" class="btn btn-secondary">Забронировать</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>25 мин</strong>
+            <span>средняя доставка</span>
+          </div>
+          <div class="stat">
+            <strong>4.9/5</strong>
+            <span>оценка гостей</span>
+          </div>
+          <div class="stat">
+            <strong>10:00–23:00</strong>
+            <span>ежедневно</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Популярное меню</h2>
+          </div>
+          <p>Я сделал блок так, чтобы на телефоне блюда выглядели аппетитно, читались быстро и сразу вели либо к заказу, либо к броне.</p>
+        </div>
+
+        <div class="chips">
+          <div class="chip">Хиты</div>
+          <div class="chip">Паста</div>
+          <div class="chip">Гриль</div>
+          <div class="chip">Пицца</div>
+          <div class="chip">Десерты</div>
+          <div class="chip">Напитки</div>
+        </div>
+
+        <div class="menu-grid">
+          <article class="card">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Фирменный стейк" />
+              <div class="dish-badge">Хит продаж</div>
+            </div>
+            <div class="dish-content">
+              <div class="dish-top">
+                <h3>Фирменный стейк</h3>
+                <div class="price">245 MDL</div>
+              </div>
+              <p>Сочный стейк, овощи гриль и насыщенный соус от шефа.</p>
+              <div class="dish-actions">
+                <button class="mini-btn">Подробнее</button>
+                <button class="mini-btn primary">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80" alt="Пицца Премиум" />
+              <div class="dish-badge">Для компании</div>
+            </div>
+            <div class="dish-content">
+              <div class="dish-top">
+                <h3>Пицца Премиум</h3>
+                <div class="price">165 MDL</div>
+              </div>
+              <p>Тонкое тесто, тягучий сыр и щедрая начинка без компромиссов.</p>
+              <div class="dish-actions">
+                <button class="mini-btn">Подробнее</button>
+                <button class="mini-btn primary">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=900&q=80" alt="Паста с грибами" />
+              <div class="dish-badge">Нежный вкус</div>
+            </div>
+            <div class="dish-content">
+              <div class="dish-top">
+                <h3>Паста с грибами</h3>
+                <div class="price">149 MDL</div>
+              </div>
+              <p>Сливочный соус, шампиньоны, пармезан и правильная текстура пасты.</p>
+              <div class="dish-actions">
+                <button class="mini-btn">Подробнее</button>
+                <button class="mini-btn primary">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80" alt="Домашний десерт" />
+              <div class="dish-badge">Сладкий финал</div>
+            </div>
+            <div class="dish-content">
+              <div class="dish-top">
+                <h3>Домашний десерт</h3>
+                <div class="price">89 MDL</div>
+              </div>
+              <p>Лёгкий десерт дня, который красиво завершает ужин и хорошо смотрится в ленте.</p>
+              <div class="dish-actions">
+                <button class="mini-btn">Подробнее</button>
+                <button class="mini-btn primary">Заказать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Почему это удобно</h2>
+          </div>
+          <p>Я убрал всё лишнее и оставил то, что реально помогает ресторану продавать и бронировать через телефон.</p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="card feature">
+            <strong>Быстрый выбор</strong>
+            <p>Позиции меню крупные, с понятной ценой и кнопкой действия прямо под блюдом.</p>
+          </div>
+          <div class="card feature">
+            <strong>Чёткая бронь</strong>
+            <p>Форма простая и короткая, поэтому её реально заполняют, а не бросают на середине.</p>
+          </div>
+          <div class="card feature">
+            <strong>Мобильная навигация</strong>
+            <p>Нижняя панель помогает сразу перейти к меню, доставке или бронированию одной рукой.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Доставка</h2>
+          </div>
+          <p>Вместо скучного текста — удобный блок с ключевой информацией, которую человек хочет увидеть сразу.</p>
+        </div>
+
+        <div class="delivery-wrap">
+          <div class="card delivery-panel">
+            <h3>Доставляем быстро и аккуратно</h3>
+            <div class="delivery-list">
+              <div class="delivery-point">
+                <strong>Время доставки</strong>
+                <span>Обычно 25–45 минут по городу.</span>
+              </div>
+              <div class="delivery-point">
+                <strong>Минимальный заказ</strong>
+                <span>От 200 MDL, в зависимости от зоны.</span>
+              </div>
+              <div class="delivery-point">
+                <strong>Упаковка</strong>
+                <span>Сохраняем температуру и внешний вид блюд.</span>
+              </div>
+              <div class="delivery-point">
+                <strong>Заказ</strong>
+                <span>Через сайт, телефон, WhatsApp или Telegram.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="promo card">
+            <div class="promo-tag">Акция недели</div>
+            <h3>Скидка 15% на первый онлайн-заказ</h3>
+            <p>Хороший триггер для нового клиента. Такой блок реально стоит добавить, потому что он приводит к действию.</p>
+            <a href="#menu" class="btn btn-primary">Выбрать блюда</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Отзывы гостей</h2>
+          </div>
+          <p>Отзывы сделаны чище и визуально дороже, чтобы сайт не выглядел как дешёвый шаблон.</p>
+        </div>
+
+        <div class="review-grid">
+          <article class="card review">
+            <div class="stars">★★★★★</div>
+            <p>Очень красивое место. На телефоне всё удобно: посмотрели меню, забронировали столик и сразу нашли адрес.</p>
+            <strong>Анна</strong>
+            <small>Ужин в пятницу</small>
+          </article>
+          <article class="card review">
+            <div class="stars">★★★★★</div>
+            <p>Доставка приехала быстро, блюда были горячими, а сайт не раздражал лишними окнами и сложностями.</p>
+            <strong>Игорь</strong>
+            <small>Заказ домой</small>
+          </article>
+          <article class="card review">
+            <div class="stars">★★★★★</div>
+            <p>Понравилось, что всё крупно и понятно. Для ресторана это важно: зашёл, увидел, заказал.</p>
+            <strong>Марина</strong>
+            <small>Семейный ужин</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Бронь столика</h2>
+          </div>
+          <p>Я сделал блок броней понятным и спокойным. Он не выглядит громоздко, что особенно важно на мобильном.</p>
+        </div>
+
+        <div class="booking">
+          <div class="card booking-panel">
+            <h3>Забронируйте стол за минуту</h3>
+            <p style="color: var(--muted);">Заполните короткую форму, и администратор подтвердит бронь. Для банкетов и дней рождений можно оставить комментарий.</p>
+
+            <div class="booking-list">
+              <div class="booking-item">
+                <strong>Адрес</strong>
+                <span>ул. Примерная, 15, Кишинёв</span>
+              </div>
+              <div class="booking-item">
+                <strong>Телефон</strong>
+                <span>+373 69 123 456</span>
+              </div>
+              <div class="booking-item">
+                <strong>Часы работы</strong>
+                <span>Ежедневно, с 10:00 до 23:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-panel">
+            <h3>Оставить заявку</h3>
+            <form id="reservationForm">
+              <input type="text" name="name" placeholder="Ваше имя" required />
+              <div class="row">
+                <input type="tel" name="phone" placeholder="Телефон" required />
+                <select name="guests" required>
+                  <option value="">Гостей</option>
+                  <option>1–2</option>
+                  <option>3–4</option>
+                  <option>5–6</option>
+                  <option>7+</option>
+                </select>
+              </div>
+              <div class="row">
+                <input type="date" name="date" required />
+                <input type="time" name="time" required />
+              </div>
+              <textarea name="comment" placeholder="Комментарий"></textarea>
+              <button type="submit" class="btn btn-primary">Отправить бронь</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Фотографии</h2>
+          </div>
+          <p>Сильная галерея нужна обязательно: ресторан продаётся глазами. На телефоне это особенно заметно.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=900&q=80" alt="Интерьер ресторана" />
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Стол ресторана" />
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=80" alt="Подача блюда" />
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80" alt="Атмосфера ресторана" />
+        </div>
+      </div>
+    </section>
+
+    <section id="map">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Как нас найти</h2>
+          </div>
+          <p>Для телефона карта сделана крупной, чтобы можно было сразу открыть маршрут или позвонить в ресторан.</p>
+        </div>
+
+        <div class="card map-card">
+          <iframe
+            class="map-frame"
+            src="https://www.google.com/maps?q=Chisinau%20center&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Карта ресторана">
+          </iframe>
+          <div class="map-actions">
+            <a class="btn btn-primary" href="https://maps.google.com/?q=Chisinau%20center" target="_blank" rel="noopener noreferrer">Открыть маршрут</a>
+            <a class="btn" style="background:#fff; color:#111; border:1px solid var(--line);" href="tel:+37369123456">Позвонить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="contact-strip">
+          <div class="card contact-box">
+            <strong>Позвонить</strong>
+            <span>+373 69 123 456</span>
+          </div>
+          <div class="card contact-box">
+            <strong>Написать</strong>
+            <span>WhatsApp / Telegram</span>
+          </div>
+          <div class="card contact-box">
+            <strong>Приехать</strong>
+            <span>Центр города, удобная локация</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="card footer-card">
+        <div>
+          <strong>Velvet Taste</strong>
+          <p>Красивый мобильный сайт ресторана с меню, доставкой, бронью и фотогалереей.</p>
+        </div>
+        <div>
+          <p>© 2026 Velvet Taste. Все права защищены.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="bottom-bar">
+    <a href="#menu" class="bottom-link">Меню</a>
+    <a href="#delivery" class="bottom-link">Доставка</a>
+    <a href="#map" class="bottom-link">Карта</a>
+    <a href="#booking" class="bottom-link primary">Бронь</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('reservationForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Спасибо! Ваша заявка отправлена. Мы скоро подтвердим бронь.');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
